@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\psi$ be a unit vector in $(\\mathbb{C}^2)^{\\otimes 6}$.",
+      "id": "normalized-pure-state",
+      "lean_fragment": "∃ ψ : (Fin 6 → Fin 2) → ℂ,\n      (∑ x : Fin 6 → Fin 2, ‖ψ x‖ ^ 2) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\mu\\in\\{0,1,2,3\\}^6$, put $\\sigma_\\mu=\\bigotimes_{i=1}^{6}\\sigma_{\\mu_i}$, where $\\sigma_0$ is the identity and $\\sigma_1,\\sigma_2,\\sigma_3$ are the Pauli matrices $X,Y,Z$.",
+      "id": "pauli-strings",
+      "lean_fragment": "let pauliEntry : Fin 4 → Fin 2 → Fin 2 → ℂ :=\n    fun label row col =>\n      if label = 0 then\n        if row = col then 1 else 0\n      else if label = 1 then\n        if row = col then 0 else 1\n      else if label = 2 then\n        if row = col then 0 else if row = 0 then -Complex.I else Complex.I\n      else\n        if row ≠ col then 0 else if row = 0 then 1 else -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The weight $\\operatorname{wt}(\\mu)$ counts the nonzero entries of $\\mu$.",
+      "id": "pauli-weight",
+      "lean_fragment": "(Finset.univ.filter (fun i : Fin 6 => word i ≠ 0)).card = m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m=1,\\ldots,6$, define\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^6\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2.\n$$",
+      "id": "sector-lengths",
+      "lean_fragment": "let sectorLength : ((Fin 6 → Fin 2) → ℂ) → ℕ → ℝ :=\n    fun ψ m =>\n      ∑ word ∈ Finset.univ.filter\n          (fun word : Fin 6 → Fin 4 =>\n            (Finset.univ.filter (fun i : Fin 6 => word i ≠ 0)).card = m),\n        ‖∑ x : Fin 6 → Fin 2, ∑ y : Fin 6 → Fin 2,\n          star (ψ x) * (∏ i : Fin 6, pauliEntry (word i) (x i) (y i)) * ψ y‖ ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\mathcal{S}_6$ be the set of all $(S_1(\\psi),\\ldots,S_6(\\psi))$ as $\\psi$ ranges over all unit vectors in $(\\mathbb{C}^2)^{\\otimes 6}$.",
+      "id": "joint-exact-range",
+      "lean_fragment": "let sectorRange : Set (Fin 6 → ℝ) :=\n    {s | ∃ ψ : (Fin 6 → Fin 2) → ℂ,\n      (∑ x : Fin 6 → Fin 2, ‖ψ x‖ ^ 2) = 1 ∧\n        ∀ m : Fin 6, s m = sectorLength ψ (m.val + 1)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is $\\mathcal{S}_6$ a polytope? Equivalently, does there exist a finite set $V\\subseteq\\mathbb{R}^6$ such that $\\mathcal{S}_6=\\operatorname{conv}(V)$?",
+      "id": "finite-convex-hull",
+      "lean_fragment": "∃ vertices : Finset (Fin 6 → ℝ),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ad3e36151818de5e61bb228cad86834af6df2284",
+  "reading": {
+    "en": {
+      "contribution": "The formalization gives the four single-qubit Pauli labels explicitly and forms sector lengths from a unit vector on the six-qubit computational basis. It states the existence of a finite set of real vectors whose convex hull is exactly the joint range.",
+      "credit": "Eduardo Serrano-Ensástiga, Olivier Giraud and John Martin pose the six-qubit question after equation sixty-six. Their first theorem gives a containing polytope, and their six-qubit analysis reports a tighter outer region obtained by numerical optimization.",
+      "motivation": "Sector lengths aggregate correlations by how many qubits the Pauli operators act on. In the six-qubit case the authors obtain outer bounds and ask whether the exact region of values achieved by pure states has a finite convex-hull description.",
+      "statement": "Let $\\psi$ be a unit vector in $(\\mathbb{C}^2)^{\\otimes 6}$. For $\\mu\\in\\{0,1,2,3\\}^6$, put $\\sigma_\\mu=\\bigotimes_{i=1}^{6}\\sigma_{\\mu_i}$, where $\\sigma_0$ is the identity and $\\sigma_1,\\sigma_2,\\sigma_3$ are the Pauli matrices $X,Y,Z$. The weight $\\operatorname{wt}(\\mu)$ counts the nonzero entries of $\\mu$. For $m=1,\\ldots,6$, define\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^6\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2.\n$$\nLet $\\mathcal{S}_6$ be the set of all $(S_1(\\psi),\\ldots,S_6(\\psi))$ as $\\psi$ ranges over all unit vectors in $(\\mathbb{C}^2)^{\\otimes 6}$.\n\nIs $\\mathcal{S}_6$ a polytope? Equivalently, does there exist a finite set $V\\subseteq\\mathbb{R}^6$ such that $\\mathcal{S}_6=\\operatorname{conv}(V)$?",
+      "title": "Is the pure-state sector-length range for six qubits a polytope?"
+    },
+    "zh": {
+      "contribution": "形式化明确给出单比特四种泡利标签所对应的矩阵，以六比特计算基上的单位向量定义各阶扇区长度，并询问由同一纯态同时实现的六个坐标组成的集合是否等于有限实向量集的凸包。",
+      "credit": "Eduardo Serrano-Ensástiga、Olivier Giraud 与 John Martin 在式六十六后的段落提出六比特问题。三位作者在定理一给出包含纯态可达域的多面体，并在六比特小节报告由数值优化得到的更紧外部区域。",
+      "motivation": "扇区长度按泡利算子实际作用的比特数汇总系统的相关性。论文给出六比特纯态可达域的外部约束，并询问精确可达域能否写成有限点集的凸包。",
+      "statement": "令 $\\psi$ 为 $(\\mathbb{C}^2)^{\\otimes 6}$ 中的单位向量。对 $\\mu\\in\\{0,1,2,3\\}^6$，令 $\\sigma_\\mu=\\bigotimes_{i=1}^{6}\\sigma_{\\mu_i}$，其中 $\\sigma_0$ 是恒等算子，$\\sigma_1,\\sigma_2,\\sigma_3$ 分别是泡利矩阵 $X,Y,Z$。权重 $\\operatorname{wt}(\\mu)$ 是 $\\mu$ 中非零项的个数。对 $m=1,\\ldots,6$，定义\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^6\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2.\n$$\n令 $\\mathcal{S}_6$ 为 $\\psi$ 遍历 $(\\mathbb{C}^2)^{\\otimes 6}$ 中所有单位向量时得到的全部 $(S_1(\\psi),\\ldots,S_6(\\psi))$ 所组成的集合。\n\n$\\mathcal{S}_6$ 是否为多面体？等价地，是否存在有限集 $V\\subseteq\\mathbb{R}^6$，使得 $\\mathcal{S}_6=\\operatorname{conv}(V)$？",
+      "title": "六比特纯态的扇区长度可达域是否为多面体？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-190742-2A27-SixQubitSectorLengthPolytope",
+  "review_scope": {
+    "boundary_cases": "Weights one and six are included and weight zero is excluded. Zero expectations are allowed. The real convex hull can lie in a proper affine subspace of the ambient space.",
+    "correspondence": {
+      "conclusion": "The affirmative proposition asks for a finite set of real six-vectors whose convex hull equals the range of simultaneously achieved lengths.",
+      "correspondence": "The basis representation preserves all normalized pure states, and the real Pauli expectation has the same square as its complex norm. A single witness supplies the entire coordinate vector.",
+      "definitions": "Equations one, two and four give the Pauli tensor, its real trace coefficient and the weight-restricted sum of squares. Equation twenty-one takes the joint pure-state range.",
+      "hypotheses": "States are represented by normalized complex amplitudes in the full six-qubit computational basis. The weights run from one through six.",
+      "reviewer": "site-review-7PcG35eTem2V7pw4Qt0ZrRJzYz4sz2_uhnpuvIOSXq0",
+      "scope": "The clause after equation sixty-six asks the six-qubit polytopality question. Equation sixty-two gives affine identities within its range. The paper separately poses a five-qubit equality and asks about larger systems.",
+      "source_statement": "Page eight of the January 2026 arXiv version explicitly asks, immediately after equation sixty-six, whether the exact range of six-qubit pure-state sector lengths is a polytope."
+    },
+    "dependencies": "The Lean definition uses finite sums and products, complex conjugation and norm, and the real convex hull from Mathlib. The mathematical correspondence uses the cited Pauli and pure-state definitions from the paper.",
+    "domains": "The domains are six binary basis indices for the complex amplitudes, six labels drawn from four possibilities for a Pauli word, and six real coordinates for the joint range.",
+    "nonvacuity": "The computational basis vector supported at the all-zero index is normalized and defines a point of the joint range. The question concerns equality with some finite convex hull.",
+    "preparer": "site-publication-ad3e36151818de5e61bb228cad86834af6df2284",
+    "reviewer": "site-review-7PcG35eTem2V7pw4Qt0ZrRJzYz4sz2_uhnpuvIOSXq0",
+    "source_sha256": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4",
+    "target_digest": "6938e9e894beb10dc7573e7fe579eeb59afcc6aaf22343feced70cb41ff9bc05"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eduardo Serrano-Ensástiga",
+      "Olivier Giraud",
+      "John Martin"
+    ],
+    "locator": "Page eight, Section Four, Six Qubits subsection, paragraph immediately after Equation Sixty-Six.",
+    "path": "README.md",
+    "prior_credit": "The authors prove in Theorem One that the pure-state range is contained in a polytope. In the six-qubit subsection they report a smaller containing polytope obtained using numerical optimization and explicitly pose the question for the exact range.",
+    "revision": "ad3e36151818de5e61bb228cad86834af6df2284",
+    "sha256": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4"
+  },
+  "source_digest": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4",
+  "sources": {
+    "README.md": {
+      "sha256": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let pauliEntry : Fin 4 → Fin 2 → Fin 2 → ℂ :=\n    fun label row col =>\n      if label = 0 then\n        if row = col then 1 else 0\n      else if label = 1 then\n        if row = col then 0 else 1\n      else if label = 2 then\n        if row = col then 0 else if row = 0 then -Complex.I else Complex.I\n      else\n        if row ≠ col then 0 else if row = 0 then 1 else -1\n  let sectorLength : ((Fin 6 → Fin 2) → ℂ) → ℕ → ℝ :=\n    fun ψ m =>\n      ∑ word ∈ Finset.univ.filter\n          (fun word : Fin 6 → Fin 4 =>\n            (Finset.univ.filter (fun i : Fin 6 => word i ≠ 0)).card = m),\n        ‖∑ x : Fin 6 → Fin 2, ∑ y : Fin 6 → Fin 2,\n          star (ψ x) * (∏ i : Fin 6, pauliEntry (word i) (x i) (y i)) * ψ y‖ ^ 2\n  let sectorRange : Set (Fin 6 → ℝ) :=\n    {s | ∃ ψ : (Fin 6 → Fin 2) → ℂ,\n      (∑ x : Fin 6 → Fin 2, ‖ψ x‖ ^ 2) = 1 ∧\n        ∀ m : Fin 6, s m = sectorLength ψ (m.val + 1)}\n  ∃ vertices : Finset (Fin 6 → ℝ),\n    sectorRange = convexHull ℝ (↑vertices : Set (Fin 6 → ℝ))\n",
+    "state": "preparing",
+    "target_digest": "6938e9e894beb10dc7573e7fe579eeb59afcc6aaf22343feced70cb41ff9bc05"
+  },
+  "target_id": "proposition"
+}
