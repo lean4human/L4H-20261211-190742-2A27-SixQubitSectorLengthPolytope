@@ -24,6 +24,30 @@
           "value": "答案将确定六比特纯态扇区长度的精确可达域能否表示为有限点集的凸包。"
         }
       },
+      "review": {
+        "boundary_cases": "Weights one and six are included and weight zero is excluded. Zero expectations are allowed. The real convex hull can lie in a proper affine subspace of the ambient space.",
+        "correspondence": {
+          "conclusion": "The affirmative proposition asks for a finite set of real six-vectors whose convex hull equals the range of simultaneously achieved lengths.",
+          "correspondence": "The basis representation preserves all normalized pure states, and the real Pauli expectation has the same square as its complex norm. A single witness supplies the entire coordinate vector.",
+          "definitions": "Equations one, two and four give the Pauli tensor, its real trace coefficient and the weight-restricted sum of squares. Equation twenty-one takes the joint pure-state range.",
+          "hypotheses": "States are represented by normalized complex amplitudes in the full six-qubit computational basis. The weights run from one through six.",
+          "reviewer": "site-review-7PcG35eTem2V7pw4Qt0ZrRJzYz4sz2_uhnpuvIOSXq0",
+          "scope": "The clause after equation sixty-six asks the six-qubit polytopality question. Equation sixty-two gives affine identities within its range. The paper separately poses a five-qubit equality and asks about larger systems.",
+          "source_statement": "Page eight of the January 2026 arXiv version explicitly asks, immediately after equation sixty-six, whether the exact range of six-qubit pure-state sector lengths is a polytope."
+        },
+        "dependencies": "The Lean definition uses finite sums and products, complex conjugation and norm, and the real convex hull from Mathlib. The mathematical correspondence uses the cited Pauli and pure-state definitions from the paper.",
+        "domains": "The domains are six binary basis indices for the complex amplitudes, six labels drawn from four possibilities for a Pauli word, and six real coordinates for the joint range.",
+        "evidence": {
+          "audit_sha256": "be7c2f1e1b25b270718f6d10a64495dc8f2e06f8a37e2bee66660e1b10331dc7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eec26a6cfa35218fa654e0e70d9d759a0b29e795bc1b5442f7228e5f18de1bf0"
+        },
+        "nonvacuity": "The computational basis vector supported at the all-zero index is normalized and defines a point of the joint range. The question concerns equality with some finite convex hull.",
+        "preparer": "site-publication-ad3e36151818de5e61bb228cad86834af6df2284",
+        "reviewer": "site-review-7PcG35eTem2V7pw4Qt0ZrRJzYz4sz2_uhnpuvIOSXq0",
+        "source_sha256": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4",
+        "target_digest": "6938e9e894beb10dc7573e7fe579eeb59afcc6aaf22343feced70cb41ff9bc05"
+      },
       "source": {
         "authors": [
           "Eduardo Serrano-Ensástiga",
@@ -36,7 +60,7 @@
         "revision": "ad3e36151818de5e61bb228cad86834af6df2284",
         "sha256": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6938e9e894beb10dc7573e7fe579eeb59afcc6aaf22343feced70cb41ff9bc05"
     }
   }
