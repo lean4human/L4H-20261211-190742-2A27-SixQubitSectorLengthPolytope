@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-190742-2A27-SixQubitSectorLengthPolytope",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\psi$ be a unit vector in $(\\mathbb{C}^2)^{\\otimes 6}$. For $\\mu\\in\\{0,1,2,3\\}^6$, put $\\sigma_\\mu=\\bigotimes_{i=1}^{6}\\sigma_{\\mu_i}$, where $\\sigma_0$ is the identity and $\\sigma_1,\\sigma_2,\\sigma_3$ are the Pauli matrices $X,Y,Z$. The weight $\\operatorname{wt}(\\mu)$ counts the nonzero entries of $\\mu$. For $m=1,\\ldots,6$, define\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^6\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2.\n$$\nLet $\\mathcal{S}_6$ be the set of all $(S_1(\\psi),\\ldots,S_6(\\psi))$ as $\\psi$ ranges over all unit vectors in $(\\mathbb{C}^2)^{\\otimes 6}$.\n\nIs $\\mathcal{S}_6$ a polytope? Equivalently, does there exist a finite set $V\\subseteq\\mathbb{R}^6$ such that $\\mathcal{S}_6=\\operatorname{conv}(V)$?",
+          "title": "Is the pure-state sector-length range for six qubits a polytope?",
+          "value": "The answer determines whether the exact six-qubit pure-state sector-length range can be described as the convex hull of finitely many points."
+        },
+        "zh": {
+          "statement": "令 $\\psi$ 为 $(\\mathbb{C}^2)^{\\otimes 6}$ 中的单位向量。对 $\\mu\\in\\{0,1,2,3\\}^6$，令 $\\sigma_\\mu=\\bigotimes_{i=1}^{6}\\sigma_{\\mu_i}$，其中 $\\sigma_0$ 是恒等算子，$\\sigma_1,\\sigma_2,\\sigma_3$ 分别是泡利矩阵 $X,Y,Z$。权重 $\\operatorname{wt}(\\mu)$ 是 $\\mu$ 中非零项的个数。对 $m=1,\\ldots,6$，定义\n$$\nS_m(\\psi)=\\sum_{\\substack{\\mu\\in\\{0,1,2,3\\}^6\\\\\\operatorname{wt}(\\mu)=m}}\n\\left|\\langle\\psi,\\sigma_\\mu\\psi\\rangle\\right|^2.\n$$\n令 $\\mathcal{S}_6$ 为 $\\psi$ 遍历 $(\\mathbb{C}^2)^{\\otimes 6}$ 中所有单位向量时得到的全部 $(S_1(\\psi),\\ldots,S_6(\\psi))$ 所组成的集合。\n\n$\\mathcal{S}_6$ 是否为多面体？等价地，是否存在有限集 $V\\subseteq\\mathbb{R}^6$，使得 $\\mathcal{S}_6=\\operatorname{conv}(V)$？",
+          "title": "六比特纯态的扇区长度可达域是否为多面体？",
+          "value": "答案将确定六比特纯态扇区长度的精确可达域能否表示为有限点集的凸包。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eduardo Serrano-Ensástiga",
+          "Olivier Giraud",
+          "John Martin"
+        ],
+        "locator": "Page eight, Section Four, Six Qubits subsection, paragraph immediately after Equation Sixty-Six.",
+        "path": "README.md",
+        "prior_credit": "The authors prove in Theorem One that the pure-state range is contained in a polytope. In the six-qubit subsection they report a smaller containing polytope obtained using numerical optimization and explicitly pose the question for the exact range.",
+        "revision": "ad3e36151818de5e61bb228cad86834af6df2284",
+        "sha256": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4"
+      },
+      "state": "preparing",
+      "target_digest": "6938e9e894beb10dc7573e7fe579eeb59afcc6aaf22343feced70cb41ff9bc05"
+    }
+  }
 }
