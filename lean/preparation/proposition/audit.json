@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Overall phase may give multiple witnesses for the same point. The zero vector fails the normalization equality.",
+      "clause": "normalized-pure-state",
+      "conclusion": "A normalized vector yields a rank-one density operator, and each pure density operator is represented by a normalized vector in this basis.",
+      "definitions": "A function from six binary indices to the complex numbers is the coefficient vector in the tensor product computational basis.",
+      "dependencies": "This identification uses the tensor product computational basis and the rank-one density operators in the paper’s equation twenty-one.",
+      "hypotheses": "The sum of the squared complex norms of all coefficients is one, the exact normalization for the global pure state in the manuscript.",
+      "nonvacuity": "The vector concentrated with coefficient one at the all-zero index is a normalized witness, so the domain is inhabited.",
+      "quantifiers": "Every state in the source construction ranges over all unit vectors of the six-fold qubit tensor product. The Lean existential supplies one such vector for each attained point.",
+      "scope_and_credit": "The pure-state domain in equation twenty-one becomes the full six-qubit system specified in the authors’ six-qubit subsection.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The imaginary Pauli matrix has negative imaginary unit in its upper-right entry and positive imaginary unit in its lower-left entry.",
+      "clause": "pauli-strings",
+      "conclusion": "The entry table has the identity, the two off-diagonal Pauli matrices and the diagonal Pauli matrix in the order stated in the manuscript.",
+      "definitions": "Label zero is the identity. Labels one, two and three give the real off-diagonal flip, the imaginary off-diagonal Pauli matrix, and the real diagonal sign matrix.",
+      "dependencies": "Equation one gives the tensor product of the chosen matrices. The sector-length sum uses the product of their entries on the six coordinates.",
+      "hypotheses": "Each label is finite and each row and column index is binary. These domains specify every one-qubit matrix entry.",
+      "nonvacuity": "The all-zero label word is the identity on the full system, and each other label can occur independently at each position.",
+      "quantifiers": "The four label values and both binary entry indices are available at every one of the six tensor factors.",
+      "scope_and_credit": "The paper specifies the Pauli labels and tensor strings in equation one. The table expands those conventions in the computational basis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The all-identity word has weight zero. Weight six selects exactly the words with a nonidentity label in every position.",
+      "clause": "pauli-weight",
+      "conclusion": "The equality in the outer filter selects precisely the strings of the specified weight, with each string counted once.",
+      "definitions": "The inner filtered set consists of the positions carrying a nonidentity matrix. Its cardinality is the weight of the string.",
+      "dependencies": "The definition uses the finite set of positions and the identity convention from equation one and the second section.",
+      "hypotheses": "The outer domain contains all words on the four labels, with zero assigned to the identity as in the manuscript.",
+      "nonvacuity": "For each weight from one through six, assigning label three to that many positions and zero elsewhere gives a selected word.",
+      "quantifiers": "For each six-position label word, the weight counts all positions with a nonzero label and is compared with the selected natural-number weight.",
+      "scope_and_credit": "The paper defines the weight as the number of nonzero indices before equation four. The registered coordinates use weights one through six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity sector has weight zero and is excluded from the range coordinates. A zero expectation contributes zero at any included weight.",
+      "clause": "sector-lengths",
+      "conclusion": "The trace coefficient of the rank-one density operator equals the expectation in the manuscript. Hermiticity makes it real, so its ordinary square equals the squared complex norm used in Lean.",
+      "definitions": "The inner double sum expands the bra and ket expectation in the computational basis. Each tensor entry is the product of its six single-qubit entries.",
+      "dependencies": "The Pauli tensor in equation one and real trace coefficients in equation two identify the summands with the squared coefficients of equation four.",
+      "hypotheses": "The Pauli factors are Hermitian, as is their tensor product. The global density operator is the projector onto the normalized vector.",
+      "nonvacuity": "For the normalized all-zero basis state, each product using only identity and diagonal sign matrices has expectation one, giving a term at every included weight.",
+      "quantifiers": "For a given normalized vector and each selected weight, the sum includes every Pauli word of that weight on all six qubits.",
+      "scope_and_credit": "The construction specializes the authors’ sector lengths to six qubits using the same full-system Pauli strings and the same normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the first and sixth sectors are included. Vectors on a boundary are included whenever there is a normalized witness.",
+      "clause": "joint-exact-range",
+      "conclusion": "The set comprehension contains every simultaneously attained vector. Each coordinate is nonnegative by its squared-norm definition, which realizes the codomain in equation twenty-one.",
+      "definitions": "A real-valued function on six indices is a real six-vector. The index value plus one makes the first coordinate weight one and the last coordinate weight six.",
+      "dependencies": "The definition reuses the same sector-length function at all coordinates and specializes the numerical range in equation twenty-one.",
+      "hypotheses": "The single witness is normalized over the full system and is shared by all coordinate equalities.",
+      "nonvacuity": "The all-zero computational basis state determines one concrete point of the joint range, so the set is nonempty.",
+      "quantifiers": "Membership of any real six-coordinate vector holds exactly when there exists one normalized state that realizes all six coordinates simultaneously.",
+      "scope_and_credit": "The numerical range in the six-qubit question is the joint image of pure states. The paper’s affine relations express its last three coordinates from the first three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lower-dimensional polytopes are allowed in the ambient six-space. An empty generating set could not give the inhabited range.",
+      "clause": "finite-convex-hull",
+      "conclusion": "The proposition asserts equality with a finite convex hull, which is the affirmative answer to the explicit question immediately after equation sixty-six.",
+      "definitions": "Coercing the finite set to a set gives the generating points for the real convex hull, the polytope definition used in the manuscript.",
+      "dependencies": "The target uses the real convex hull and the preceding exact range definition. Theorem one gives outer containment and the paper reports numerical tightening before the open question.",
+      "hypotheses": "The comparison uses the exact normalized pure-state range. The finite set is free to vary within the real coordinate space.",
+      "nonvacuity": "The normalized computational basis example supplies a point of the range. Equality would therefore imply a nonempty generating set.",
+      "quantifiers": "The target existential ranges over arbitrary finite sets of real six-vectors. Set equality requires both inclusions for the one set chosen.",
+      "scope_and_credit": "Serrano-Ensástiga, Giraud and Martin pose this yes-or-no question for six qubits. Their first conjecture specifies a five-qubit candidate, and their second conjecture concerns a reduced-state minimum.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eec26a6cfa35218fa654e0e70d9d759a0b29e795bc1b5442f7228e5f18de1bf0",
+  "repository": "lean4human/L4H-20261211-190742-2A27-SixQubitSectorLengthPolytope",
+  "reviewer_operation": "site-review-7PcG35eTem2V7pw4Qt0ZrRJzYz4sz2_uhnpuvIOSXq0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript states the six-qubit question posed immediately after equation sixty-six. Equations one, two, four and twenty-one supply the Pauli strings, real expectation coefficients, sector lengths and joint range. The six clauses cover the full unit-state domain, label matrices, weight, sector-length sum, shared witness for all coordinates, and exact equality with an arbitrary finite convex hull. The authors state both the known outer containment and the open question for the exact range.",
+  "source_digest": "9b230f28b2ee6d4ca26300b14708fa3de96fd7587d06de8959626026a0f289d4",
+  "target_id": "proposition"
+}
